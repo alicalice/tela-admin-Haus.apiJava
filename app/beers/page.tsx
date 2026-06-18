@@ -1,10 +1,12 @@
 'use client'
 
+import { Beer } from "@/types/beer";
 import axios from "axios";
 import { useEffect, useState } from "react";
 
+
 export default function Beers() {
-    const [beer,setBeer] = useState([]);
+    const [beer,setBeer] = useState<Beer[]>([]);
 
     async function carregarCervejas() {
         try{
@@ -17,7 +19,7 @@ export default function Beers() {
         }
     }
 
-    async function excluir(id) {
+    async function excluir(id: number) {
         
         const confirmar = confirm("Deseja realmente excluir esta cerveja?")
 
